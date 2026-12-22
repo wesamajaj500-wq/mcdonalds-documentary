@@ -1,1 +1,537 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hidden Stories - McDonald's</title>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #08090d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #08090d;
+  color: white;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #08090d;
+}
+
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5,7,12,.94) 0%,
+      rgba(5,7,12,.75) 38%,
+      rgba(5,7,12,.12) 100%
+    );
+}
+
+.bottom-gradient {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.65)
+  );
+}
+
+.brand {
+  position: absolute;
+  top: 65px;
+  left: 100px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #f5c542;
+}
+
+.eyebrow {
+  position: absolute;
+  top: 175px;
+  left: 110px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #f5c542;
+}
+
+.headline {
+  position: absolute;
+  top: 330px;
+  left: 105px;
+  width: 1100px;
+  font-size: 92px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  text-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+.gold {
+  color: #ffd34e;
+}
+
+.description {
+  position: absolute;
+  left: 112px;
+  bottom: 190px;
+  width: 900px;
+  color: #eeeeee;
+  font-size: 34px;
+  line-height: 1.35;
+}
+
+.footer {
+  position: absolute;
+  left: 110px;
+  right: 110px;
+  bottom: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,.75);
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.footer-line {
+  position: absolute;
+  left: 110px;
+  bottom: 112px;
+  height: 4px;
+  width: 700px;
+  background: rgba(255,255,255,.25);
+}
+
+.footer-line::after {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 100%;
+  background: #f5c542;
+}
+
+.stat-card {
+  position: absolute;
+  right: 110px;
+  top: 230px;
+  min-width: 450px;
+  padding: 45px;
+  background: rgba(5,7,12,.78);
+  border: 2px solid rgba(245,197,66,.85);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.stat-number {
+  font-size: 88px;
+  font-weight: 900;
+  color: #ffd34e;
+}
+
+.stat-label {
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.small-note {
+  margin-top: 16px;
+  font-size: 17px;
+  color: #ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="root"
+  data-composition-id="main"
+  data-start="0"
+  data-duration="300"
+  data-width="1920"
+  data-height="1080">
+
+  <!-- SCENE 01 -->
+  <section id="s1" class="scene clip"
+    data-start="0" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-01.png">
+    <div class="overlay"></div>
+    <div class="bottom-gradient"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">A BUSINESS DOCUMENTARY</div>
+    <div class="headline">
+      ONE SMALL<br>
+      <span class="gold">RESTAURANT.</span><br>
+      ONE HUGE EMPIRE.
+    </div>
+    <div class="description">
+      How McDonald's became a global business giant.
+    </div>
+    <div class="footer">
+      <span>THE McDONALD'S STORY</span>
+      <span>01 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 02 -->
+  <section id="s2" class="scene clip"
+    data-start="30" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-02.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">1940 · CALIFORNIA</div>
+    <div class="headline">
+      TWO BROTHERS.<br>
+      <span class="gold">ONE IDEA.</span>
+    </div>
+    <div class="description">
+      Richard and Maurice McDonald started with one restaurant.
+    </div>
+    <div class="footer">
+      <span>THE BEGINNING</span>
+      <span>02 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 03 -->
+  <section id="s3" class="scene clip"
+    data-start="60" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-03.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">THE 1948 REVOLUTION</div>
+    <div class="headline">
+      THE SECRET<br>
+      WAS THE<br>
+      <span class="gold">SYSTEM.</span>
+    </div>
+    <div class="description">
+      Speedee Service changed how fast food worked.
+    </div>
+    <div class="footer">
+      <span>EFFICIENCY CHANGES EVERYTHING</span>
+      <span>03 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 04 -->
+  <section id="s4" class="scene clip"
+    data-start="90" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-04.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">1954 · A NEW VISION</div>
+    <div class="headline">
+      ENTER<br>
+      <span class="gold">RAY KROC.</span>
+    </div>
+    <div class="description">
+      One businessman saw an opportunity others missed.
+    </div>
+    <div class="footer">
+      <span>THE GAME CHANGER</span>
+      <span>04 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 05 -->
+  <section id="s5" class="scene clip"
+    data-start="120" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-05.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">1955 · DES PLAINES</div>
+    <div class="headline">
+      THE FIRST<br>
+      <span class="gold">BIG MOVE.</span>
+    </div>
+    <div class="description">
+      A franchise model built for expansion.
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$2.7M</div>
+      <div class="stat-label">1961 ACQUISITION</div>
+      <div class="small-note">The brothers' business rights</div>
+    </div>
+    <div class="footer">
+      <span>THE EXPANSION BEGINS</span>
+      <span>05 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 06 -->
+  <section id="s6" class="scene clip"
+    data-start="150" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-06.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">1967 AND BEYOND</div>
+    <div class="headline">
+      FROM AMERICA<br>
+      <span class="gold">TO THE WORLD.</span>
+    </div>
+    <div class="description">
+      The brand began crossing borders and oceans.
+    </div>
+    <div class="footer">
+      <span>GLOBAL EXPANSION</span>
+      <span>06 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 07 -->
+  <section id="s7" class="scene clip"
+    data-start="180" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-07.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">A GLOBAL NETWORK</div>
+    <div class="headline">
+      ONE BRAND.<br>
+      <span class="gold">MANY COUNTRIES.</span>
+    </div>
+    <div class="description">
+      A familiar experience in thousands of communities.
+    </div>
+    <div class="footer">
+      <span>THE GLOBAL EMPIRE</span>
+      <span>07 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 08 -->
+  <section id="s8" class="scene clip"
+    data-start="210" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-08.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">YEAR END 2025</div>
+    <div class="headline">
+      <span class="gold">45,356</span><br>
+      RESTAURANTS.
+    </div>
+    <div class="description">
+      A worldwide restaurant network.
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">95%</div>
+      <div class="stat-label">FRANCHISED</div>
+      <div class="small-note">Approximately, at year end 2025</div>
+    </div>
+    <div class="footer">
+      <span>THE NUMBERS</span>
+      <span>08 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 09 -->
+  <section id="s9" class="scene clip"
+    data-start="240" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-09.png">
+    <div class="overlay"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">2025 FINANCIAL RESULTS</div>
+    <div class="headline">
+      THE POWER<br>
+      <span class="gold">OF SCALE.</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$139.4B</div>
+      <div class="stat-label">SYSTEMWIDE SALES</div>
+      <div class="small-note">Corporate revenue: $26.9 billion</div>
+    </div>
+    <div class="footer">
+      <span>THE BUSINESS MODEL</span>
+      <span>09 / 10</span>
+    </div>
+  </section>
+
+  <!-- SCENE 10 -->
+  <section id="s10" class="scene clip"
+    data-start="270" data-duration="30" data-track-index="0">
+    <img class="scene-art" src="assets/scenes/scene-10.png">
+    <div class="overlay"></div>
+    <div class="bottom-gradient"></div>
+    <div class="brand">THE HIDDEN STORIES</div>
+    <div class="eyebrow">THE FINAL LESSON</div>
+    <div class="headline">
+      IT WAS NEVER<br>
+      JUST ABOUT<br>
+      <span class="gold">BURGERS.</span>
+    </div>
+    <div class="description">
+      It was about building a system that could grow.
+    </div>
+    <div class="footer">
+      <span>THE HIDDEN STORIES</span>
+      <span>END</span>
+    </div>
+  </section>
+
+  <!-- NARRATION -->
+  <audio
+    id="narration"
+    class="clip"
+    data-start="0"
+    data-duration="300"
+    data-track-index="2"
+    data-volume="1"
+    src="assets/audio/narration.wav">
+  </audio>
+
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+
+const tl = gsap.timeline({ paused: true });
+
+const scenes = [
+  "s1","s2","s3","s4","s5",
+  "s6","s7","s8","s9","s10"
+];
+
+scenes.forEach((id, index) => {
+  const start = index * 30;
+  const scene = "#" + id;
+
+  tl.fromTo(
+    scene + " .scene-art",
+    {
+      scale: 1.16,
+      x: -25
+    },
+    {
+      scale: 1.04,
+      x: 20,
+      duration: 30,
+      ease: "none"
+    },
+    start
+  );
+
+  tl.fromTo(
+    scene + " .brand",
+    {
+      opacity: 0,
+      y: -20
+    },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: "power3.out"
+    },
+    start + 0.3
+  );
+
+  tl.fromTo(
+    scene + " .eyebrow",
+    {
+      opacity: 0,
+      x: -35
+    },
+    {
+      opacity: 1,
+      x: 0,
+      duration: 0.9,
+      ease: "power3.out"
+    },
+    start + 0.8
+  );
+
+  tl.fromTo(
+    scene + " .headline",
+    {
+      opacity: 0,
+      y: 65
+    },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 1.2,
+      ease: "power3.out"
+    },
+    start + 1.2
+  );
+
+  tl.fromTo(
+    scene + " .description",
+    {
+      opacity: 0,
+      y: 25
+    },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: "power2.out"
+    },
+    start + 2
+  );
+
+  tl.fromTo(
+    scene + " .stat-card",
+    {
+      opacity: 0,
+      scale: 0.8,
+      y: 35
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      duration: 1,
+      ease: "back.out(1.5)"
+    },
+    start + 3
+  );
+});
+
+window.__timelines["main"] = tl;
+</script>
+
+</body>
+</html>
+
