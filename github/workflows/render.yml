@@ -1,0 +1,69 @@
+
+name: Render Five Minute Documentary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Create output folders
+        run: |
+          mkdir -p assets/audio
+          mkdir -p output
+
+      - name: Prepare HyperFrames browser
+        run: |
+          npx --yes hyperframes@latest browser ensure
+
+      - name: Generate American narration
+        run: |
+          npx --yes hyperframes@latest tts script.txt \
+            --voice am_michael \
+            --speed 0.95 \
+            --output assets/audio/narration.wav
+
+      - name: Check audio duration
+        run: |
+          ffprobe -v error \
+            -show_entries format=duration \
+            -of default=noprint_wrappers=1:nokey=1 \
+            assets/audio/narration.wav
+
+      - name: Validate project
+        run: |
+          npx --yes hyperframes@latest check
+
+      - name: Render Full HD documentary
+        run: |
+          npx --yes hyperframes@latest render \
+            --output output/mcdonalds-documentary.mp4 \
+            --fps 30 \
+            --quality high
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-HIDDEN-STORIES-MCDONALDS
+          path: output/mcdonalds-documentary.mp4
+          if-no-files-found: error
+          retention-days: 7
