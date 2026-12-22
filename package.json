@@ -1,1 +1,12 @@
 
+{
+  "name": "the-hidden-stories",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Five-minute cinematic business documentaries",
+  "scripts": {
+    "check": "npx hyperframes check",
+    "render": "npx hyperframes render --output output/mcdonalds-documentary.mp4 --fps 30 --quality high"
+  }
+}
+
